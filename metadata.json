@@ -1,0 +1,8 @@
+{
+  "name": "Vidyut Veda",
+  "description": "Elite innovation club at MIT ADT University converting student prototypes into market-ready products.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
