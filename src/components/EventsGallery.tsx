@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
-import { mockEvents } from '../data';
+import { Event } from '../types';
 
 export default function EventsGallery() {
   const [view, setView] = useState<'Upcoming' | 'Past'>('Upcoming');
+  const [events, setEvents] = useState<Event[]>([]);
+
+  useEffect(() => {
+    fetch('/api/events')
+      .then(res => res.json())
+      .then(data => setEvents(data));
+  }, []);
 
   const today = new Date().toISOString().split('T')[0];
   
-  const upcomingEvents = mockEvents.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-  const pastEvents = mockEvents.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const upcomingEvents = events.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const pastEvents = events.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
 
   const displayEvents = view === 'Upcoming' ? upcomingEvents : pastEvents;
 

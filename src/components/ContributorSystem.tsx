@@ -1,7 +1,15 @@
+import { useState, useEffect } from 'react';
 import { Briefcase, Code, Cpu } from 'lucide-react';
-import { mockTasks } from '../data';
+import { Task } from '../types';
 
 export default function ContributorSystem() {
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  useEffect(() => {
+    fetch('/api/tasks')
+      .then(res => res.json())
+      .then(data => setTasks(data));
+  }, []);
   return (
     <section id="bounties" className="py-24 border-t border-base-border bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
@@ -14,7 +22,7 @@ export default function ContributorSystem() {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 mb-12">
-          {mockTasks.map((task) => (
+          {tasks.map((task) => (
             <div key={task.id} className="bg-base-card border border-base-border p-6 flex flex-col hover:border-vidyut-blue transition-colors">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-mono text-vidyut-blue border border-vidyut-blue/30 bg-vidyut-blue/10 px-2 py-1">

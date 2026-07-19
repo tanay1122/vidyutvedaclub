@@ -4,6 +4,37 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 export default function AuthModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
   const [isLogin, setIsLogin] = useState(true);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+    
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData);
+    
+    const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+    
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      
+      const result = await res.json();
+      if (result.success) {
+        setSuccess(isLogin ? 'Login successful!' : 'Registration successful!');
+        setTimeout(() => onClose(), 1500);
+      } else {
+        setError(result.message || 'Authentication failed');
+      }
+    } catch (err) {
+      setError('An error occurred');
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -34,13 +65,15 @@ export default function AuthModal({ isOpen, onClose }: { isOpen: boolean, onClos
               {isLogin ? 'Access the internal portal and bounty dashboard.' : 'Apply to join Vidyut Veda and access resources.'}
             </p>
 
-            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); onClose(); }}>
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              {error && <div className="text-red-500 text-sm font-medium">{error}</div>}
+              {success && <div className="text-green-500 text-sm font-medium">{success}</div>}
               {!isLogin && (
                 <div className="space-y-1">
                   <label className="text-xs text-gray-500 font-mono uppercase">Full Name</label>
                   <div className="relative">
                     <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                    <input required type="text" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="John Doe" />
+                    <input name="name" required type="text" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="John Doe" />
                   </div>
                 </div>
               )}
@@ -49,7 +82,7 @@ export default function AuthModal({ isOpen, onClose }: { isOpen: boolean, onClos
                 <label className="text-xs text-gray-500 font-mono uppercase">Email Address</label>
                 <div className="relative">
                   <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                  <input required type="email" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="student@mitadt.edu.in" />
+                  <input name="email" required type="email" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="student@mitadt.edu.in" />
                 </div>
               </div>
 
@@ -57,14 +90,14 @@ export default function AuthModal({ isOpen, onClose }: { isOpen: boolean, onClos
                 <label className="text-xs text-gray-500 font-mono uppercase">Password</label>
                 <div className="relative">
                   <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                  <input required type="password" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="••••••••" />
+                  <input name="password" required type="password" className="w-full bg-base-dark border border-base-border pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" placeholder="••••••••" />
                 </div>
               </div>
               
               {!isLogin && (
                 <div className="space-y-1">
                   <label className="text-xs text-gray-500 font-mono uppercase">Role of Interest</label>
-                  <select className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-vidyut-blue transition-colors appearance-none">
+                  <select name="role" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-vidyut-blue transition-colors appearance-none">
                     <option>Technical & Innovation</option>
                     <option>Creative & Design</option>
                     <option>Operations & Management</option>

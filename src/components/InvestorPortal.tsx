@@ -4,9 +4,17 @@ import { useState } from 'react';
 export default function InvestorPortal() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate Supabase form submission
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = Object.fromEntries(formData);
+    
+    await fetch('/api/investors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 5000);
   };
@@ -70,24 +78,24 @@ export default function InvestorPortal() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-xs text-gray-500 font-mono uppercase">First Name</label>
-                    <input required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
+                    <input name="firstName" required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
                   </div>
                   <div className="space-y-1">
                     <label className="text-xs text-gray-500 font-mono uppercase">Last Name</label>
-                    <input required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
+                    <input name="lastName" required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
                   </div>
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs text-gray-500 font-mono uppercase">Firm / Organization</label>
-                  <input required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
+                  <input name="firm" required type="text" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs text-gray-500 font-mono uppercase">Work Email</label>
-                  <input required type="email" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
+                  <input name="email" required type="email" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm focus:outline-none focus:border-vidyut-blue transition-colors" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs text-gray-500 font-mono uppercase">Areas of Interest</label>
-                  <select className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-vidyut-blue transition-colors appearance-none">
+                  <select name="interests" className="w-full bg-base-dark border border-base-border px-4 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-vidyut-blue transition-colors appearance-none">
                     <option>Hardware & Robotics</option>
                     <option>Artificial Intelligence</option>
                     <option>Electric Vehicles</option>

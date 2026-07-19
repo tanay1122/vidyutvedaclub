@@ -1,13 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { mockProjects } from '../data';
 import { ExternalLink, Users, TrendingUp } from 'lucide-react';
-import { ProjectStatus } from '../types';
+import { ProjectStatus, Project } from '../types';
 
 export default function ProjectHub() {
   const [filter, setFilter] = useState<'All' | ProjectStatus>('All');
+  const [projects, setProjects] = useState<Project[]>([]);
 
-  const filteredProjects = mockProjects.filter(p => filter === 'All' || p.status === filter);
+  useEffect(() => {
+    fetch('/api/projects')
+      .then(res => res.json())
+      .then(data => setProjects(data));
+  }, []);
+
+  const filteredProjects = projects.filter(p => filter === 'All' || p.status === filter);
 
   return (
     <section id="projects" className="py-24 bg-base-card/30 border-y border-base-border">
