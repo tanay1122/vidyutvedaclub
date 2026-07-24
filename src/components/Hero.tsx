@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Cpu, FlaskConical, Rocket } from 'lucide-react';
 
-export default function Hero() {
+export default function Hero({ onJoinClub }: { onJoinClub: () => void }) {
   return (
     <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
       {/* Background Gradients to match tech vibe */}
@@ -30,11 +30,11 @@ export default function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="bg-white text-black px-6 py-3 rounded-sm font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center space-x-2">
+            <a href="#projects" className="bg-white text-black px-6 py-3 rounded-sm font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center space-x-2">
               <span>View Projects</span>
               <ArrowRight size={18} />
-            </button>
-            <button className="bg-transparent border border-base-border text-white px-6 py-3 rounded-sm font-semibold hover:bg-base-card transition-colors flex items-center justify-center space-x-2">
+            </a>
+            <button onClick={onJoinClub} className="bg-transparent border border-base-border text-white px-6 py-3 rounded-sm font-semibold hover:bg-base-card transition-colors flex items-center justify-center space-x-2">
               <FlaskConical size={18} />
               <span>Join the Club</span>
             </button>

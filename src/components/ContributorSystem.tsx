@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Briefcase, Code, Cpu } from 'lucide-react';
 import { Task } from '../types';
 
-export default function ContributorSystem() {
+export default function ContributorSystem({ onOpenAuth }: { onOpenAuth: () => void }) {
   const [tasks, setTasks] = useState<Task[]>([]);
 
   useEffect(() => {
@@ -10,6 +10,15 @@ export default function ContributorSystem() {
       .then(res => res.json())
       .then(data => setTasks(data));
   }, []);
+
+  const handleApply = (taskId: string) => {
+    onOpenAuth();
+  };
+
+  const handleGeneralApply = () => {
+    onOpenAuth();
+  };
+
   return (
     <section id="bounties" className="py-24 border-t border-base-border bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-6">
@@ -44,7 +53,7 @@ export default function ContributorSystem() {
                 </div>
               </div>
 
-              <button className="w-full py-2.5 border border-base-border text-sm font-semibold hover:bg-white hover:text-black transition-colors">
+              <button onClick={() => handleApply(task.id)} className="w-full py-2.5 border border-base-border text-sm font-semibold hover:bg-white hover:text-black transition-colors">
                 Apply for Task
               </button>
             </div>
@@ -61,7 +70,7 @@ export default function ContributorSystem() {
               <p className="text-sm text-gray-400">Don't see a specific task? Submit your portfolio anyway.</p>
             </div>
           </div>
-          <button className="bg-vidyut-pink text-white px-6 py-3 font-semibold hover:bg-vidyut-pink/90 transition-colors whitespace-nowrap w-full md:w-auto">
+          <button onClick={handleGeneralApply} className="bg-vidyut-pink text-white px-6 py-3 font-semibold hover:bg-vidyut-pink/90 transition-colors whitespace-nowrap w-full md:w-auto">
             Submit Portfolio
           </button>
         </div>

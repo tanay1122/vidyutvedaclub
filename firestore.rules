@@ -1,0 +1,145 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['title', 'description', 'status', 'category', 'progress', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() <= 100
+        && data.description is string && data.description.size() <= 1000
+        && data.status in ["Funded", "Active"]
+        && data.category is string && data.category.size() <= 50
+        && data.progress is number
+        && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.keys().hasAll(['fundingAmount']) ? data.fundingAmount is string && data.fundingAmount.size() <= 50 : true)
+        && (data.keys().hasAll(['pitchDeckUrl']) ? data.pitchDeckUrl is string && data.pitchDeckUrl.size() <= 200 : true)
+        && (data.keys().hasAll(['imageUrl']) ? data.imageUrl is string && data.imageUrl.size() <= 500 : true)
+        && (data.keys().hasAll(['tools']) ? data.tools is list && data.tools.size() <= 20 && (data.tools.size() > 0 ? data.tools[0] is string : true) : true)
+        && (data.keys().hasAll(['team']) ? data.team is list && data.team.size() <= 20 && (data.team.size() > 0 ? data.team[0] is string : true) : true);
+    }
+
+    match /projects/{projectId} {
+      allow read: if true; // Public projects
+      allow create: if isSignedIn()
+        && isValidId(projectId)
+        && isValidProject(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid
+        && isValidProject(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time;
+      allow delete: if isSignedIn()
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid;
+
+      match /milestones/{milestoneId} {
+        function isValidMilestone(data) {
+          return data.keys().hasAll(['projectId', 'title', 'completed', 'ownerId', 'createdAt', 'updatedAt'])
+            && data.projectId == projectId
+            && data.title is string && data.title.size() <= 100
+            && data.completed is bool
+            && data.ownerId == request.auth.uid
+            && data.createdAt is timestamp
+            && data.updatedAt is timestamp
+            && (data.keys().hasAll(['description']) ? data.description is string && data.description.size() <= 500 : true)
+            && (data.keys().hasAll(['dueDate']) ? data.dueDate is string && data.dueDate.size() <= 100 : true);
+        }
+
+        allow read: if true;
+        allow create: if isSignedIn()
+          && isValidId(projectId)
+          && isValidId(milestoneId)
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid
+          && isValidMilestone(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isSignedIn()
+          && isValidId(projectId)
+          && isValidId(milestoneId)
+          && existing().ownerId == request.auth.uid
+          && existing().projectId == projectId
+          && isValidMilestone(incoming())
+          && incoming().createdAt == existing().createdAt
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().updatedAt == request.time;
+        allow delete: if isSignedIn()
+          && isValidId(projectId)
+          && isValidId(milestoneId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    match /quizzes/{quizId} {
+      function isValidQuiz(data) {
+        return data.keys().hasAll(['title', 'topic', 'questions', 'creatorId', 'joinCode', 'createdAt'])
+          && data.title is string && data.title.size() <= 100
+          && data.topic is string && data.topic.size() <= 100
+          && data.questions is list && data.questions.size() <= 20
+          && data.creatorId == request.auth.uid
+          && data.joinCode is string && data.joinCode.size() <= 10
+          && data.createdAt is timestamp;
+      }
+
+      allow read: if true; // anyone can see quizzes
+      allow create: if isSignedIn()
+        && isValidId(quizId)
+        && isValidQuiz(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if isSignedIn() && existing().creatorId == request.auth.uid;
+
+      match /responses/{responseId} {
+        function isValidResponse(data) {
+          return data.keys().hasAll(['quizId', 'userId', 'userEmail', 'userName', 'score', 'total', 'answers', 'createdAt'])
+            && data.quizId == quizId
+            && data.userId == request.auth.uid
+            && data.userEmail is string && data.userEmail.size() <= 128
+            && data.userName is string && data.userName.size() <= 128
+            && data.score is number
+            && data.total is number
+            && data.answers is list && data.answers.size() <= 20
+            && data.createdAt is timestamp;
+        }
+
+        // Users can read their own responses or creator can read all responses
+        allow read: if isSignedIn() && (
+          resource.data.userId == request.auth.uid ||
+          get(/databases/$(database)/documents/quizzes/$(quizId)).data.creatorId == request.auth.uid
+        );
+
+        allow create: if isSignedIn()
+          && isValidId(quizId)
+          && isValidId(responseId)
+          && isValidResponse(incoming())
+          && incoming().createdAt == request.time;
+          
+        allow update, delete: if false; // immutable
+      }
+    }
+  }
+}

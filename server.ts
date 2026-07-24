@@ -1,29 +1,114 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
+import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { eq } from 'drizzle-orm';
 import * as schema from './src/db/schema.js';
 import { mockProjects, mockEvents, mockTasks } from './src/data.js';
+import { GoogleGenAI } from '@google/genai';
 
-const sqlite = new Database('sqlite.db');
-const db = drizzle(sqlite, { schema });
+function initDatabase() {
+  const dbPath = path.join(process.cwd(), 'sqlite.db');
 
-// Ensure initial data is seeded
-try {
-  const existingProjects = db.select().from(schema.projects).all();
-  if (existingProjects.length === 0) {
-    console.log('Seeding database with mock data...');
+  const createConnection = () => {
+    try {
+      const conn = new Database(dbPath);
+      conn.pragma('journal_mode = WAL');
+      conn.prepare('PRAGMA integrity_check').get();
+      return conn;
+    } catch (err) {
+      console.error('Database connection error or corruption detected. Resetting database file...', err);
+      try {
+        if (fs.existsSync(dbPath)) fs.unlinkSync(dbPath);
+        if (fs.existsSync(dbPath + '-wal')) fs.unlinkSync(dbPath + '-wal');
+        if (fs.existsSync(dbPath + '-shm')) fs.unlinkSync(dbPath + '-shm');
+      } catch (e) {
+        console.error('Error deleting corrupt db files:', e);
+      }
+      const conn = new Database(dbPath);
+      conn.pragma('journal_mode = WAL');
+      return conn;
+    }
+  };
+
+  const sqlite = createConnection();
+
+  // Create tables if they do not exist
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS projects (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      description TEXT NOT NULL,
+      status TEXT NOT NULL,
+      category TEXT NOT NULL,
+      funding_amount TEXT,
+      progress INTEGER NOT NULL DEFAULT 0,
+      pitch_deck_url TEXT NOT NULL,
+      image_url TEXT NOT NULL,
+      tools TEXT NOT NULL,
+      team TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS events (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      date TEXT NOT NULL,
+      type TEXT NOT NULL,
+      description TEXT NOT NULL,
+      image_url TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS tasks (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      project TEXT NOT NULL,
+      role TEXT NOT NULL,
+      description TEXT NOT NULL,
+      skills TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS investors (
+      id TEXT PRIMARY KEY,
+      first_name TEXT NOT NULL,
+      last_name TEXT NOT NULL,
+      firm TEXT NOT NULL,
+      email TEXT NOT NULL,
+      interests TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      role TEXT NOT NULL
+    );
+  `);
+
+  const db = drizzle(sqlite, { schema });
+
+  // Sync mock data safely
+  try {
+    db.delete(schema.projects).run();
     db.insert(schema.projects).values(mockProjects).run();
-    db.insert(schema.events).values(mockEvents).run();
-    db.insert(schema.tasks).values(mockTasks).run();
-    console.log('Database seeded.');
+    const existingEvents = db.select().from(schema.events).all();
+    if (existingEvents.length === 0) {
+      db.insert(schema.events).values(mockEvents).run();
+      db.insert(schema.tasks).values(mockTasks).run();
+    }
+    console.log('Database initialized and synced with mock data.');
+  } catch (err) {
+    console.error('Error seeding initial data:', err);
   }
-} catch (err) {
-  console.log('Database tables not found. Run db:push first.');
+
+  return { sqlite, db };
 }
+
+const { sqlite, db } = initDatabase();
 
 async function startServer() {
   const app = express();
@@ -84,6 +169,26 @@ async function startServer() {
       res.json({ success: true, token: 'mock-jwt-token' });
     } else {
       res.status(401).json({ success: false, message: 'Invalid credentials' });
+    }
+  });
+
+  app.post('/api/generate-quiz', async (req, res) => {
+    try {
+      const { topic } = req.body;
+      if (!process.env.GEMINI_API_KEY) {
+        return res.status(500).json({ error: "GEMINI_API_KEY is not set" });
+      }
+      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: `Generate a quiz about: ${topic}. Provide exactly 10 multiple choice questions. Format as JSON array of objects with fields: question, options (array of 4 strings), correctAnswer (string). No markdown blocks, just raw JSON.`,
+      });
+      const text = response.text || "[]";
+      const jsonStr = text.replace(/```json/g, '').replace(/```/g, '').trim();
+      res.json(JSON.parse(jsonStr));
+    } catch (err: any) {
+      console.error(err);
+      res.status(500).json({ error: err.message });
     }
   });
 

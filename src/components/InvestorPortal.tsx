@@ -1,10 +1,10 @@
 import { ArrowRight, BarChart3, ShieldCheck, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useState, FormEvent } from 'react';
 
 export default function InvestorPortal() {
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
     const data = Object.fromEntries(formData);
@@ -37,18 +37,10 @@ export default function InvestorPortal() {
               Get early access to vetted, university-backed prototypes ready for commercialization. Our rigorous prototype-to-market pipeline ensures you see only the most viable innovations.
             </p>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="border border-base-border bg-base-card p-6">
-                <div className="text-3xl font-display font-bold text-white mb-1">12+</div>
-                <div className="text-sm text-gray-500 font-mono">PATENTS FILED</div>
-              </div>
-              <div className="border border-base-border bg-base-card p-6">
-                <div className="text-3xl font-display font-bold text-white mb-1">$2.4M</div>
+                <div className="text-3xl font-display font-bold text-white mb-1">25 Lakh+ rs</div>
                 <div className="text-sm text-gray-500 font-mono">RAISED TO DATE</div>
-              </div>
-              <div className="border border-base-border bg-base-card p-6">
-                <div className="text-3xl font-display font-bold text-white mb-1">8</div>
-                <div className="text-sm text-gray-500 font-mono">SPIN-OFF STARTUPS</div>
               </div>
               <div className="border border-base-border bg-base-card p-6 flex flex-col justify-center">
                 <div className="flex items-center text-vidyut-pink space-x-2">
