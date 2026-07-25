@@ -281,6 +281,17 @@ async function startServer() {
     res.json({ success: true, bearer });
   });
 
+  app.put('/api/office-bearers/:id', (req, res) => {
+    const { id } = req.params;
+    const { name, role, department, year, imageUrl, linkedinUrl, githubUrl, email } = req.body;
+    try {
+      sqlite.prepare('UPDATE office_bearers SET name = ?, role = ?, department = ?, year = ?, image_url = ?, linkedin_url = ?, github_url = ?, email = ? WHERE id = ?').run(
+        name, role, department, year, imageUrl, linkedinUrl || null, githubUrl || null, email || null, id
+      );
+    } catch (e) {}
+    res.json({ success: true });
+  });
+
   app.delete('/api/office-bearers/:id', (req, res) => {
     const { id } = req.params;
     sqlite.prepare('DELETE FROM office_bearers WHERE id = ?').run(id);
@@ -311,6 +322,17 @@ async function startServer() {
     res.json({ success: true, member });
   });
 
+  app.put('/api/members/:id', (req, res) => {
+    const { id } = req.params;
+    const { name, role, department, year, domain, avatarUrl, achievements } = req.body;
+    try {
+      sqlite.prepare('UPDATE members SET name = ?, role = ?, department = ?, year = ?, domain = ?, avatar_url = ?, achievements = ? WHERE id = ?').run(
+        name, role, department, year, domain, avatarUrl, JSON.stringify(achievements || []), id
+      );
+    } catch (e) {}
+    res.json({ success: true });
+  });
+
   app.delete('/api/members/:id', (req, res) => {
     const { id } = req.params;
     sqlite.prepare('DELETE FROM members WHERE id = ?').run(id);
@@ -337,9 +359,40 @@ async function startServer() {
     res.json({ success: true, item });
   });
 
+  app.put('/api/gallery/:id', (req, res) => {
+    const { id } = req.params;
+    const { title, category, imageUrl, date, description } = req.body;
+    try {
+      sqlite.prepare('UPDATE gallery SET title = ?, category = ?, image_url = ?, date = ?, description = ? WHERE id = ?').run(
+        title, category, imageUrl, date, description, id
+      );
+    } catch (e) {}
+    res.json({ success: true });
+  });
+
   app.delete('/api/gallery/:id', (req, res) => {
     const { id } = req.params;
     sqlite.prepare('DELETE FROM gallery WHERE id = ?').run(id);
+    res.json({ success: true });
+  });
+
+  // === Contact Messages API ===
+  app.get('/api/contact', (req, res) => {
+    const messages = db.select().from(schema.contactMessages).all();
+    res.json(messages);
+  });
+
+  app.post('/api/contact', (req, res) => {
+    const msg = { id: 'c_' + Date.now(), createdAt: new Date().toLocaleString(), ...req.body };
+    db.insert(schema.contactMessages).values(msg).run();
+    res.json({ success: true, message: msg });
+  });
+
+  app.delete('/api/contact/:id', (req, res) => {
+    const { id } = req.params;
+    try {
+      sqlite.prepare('DELETE FROM contact_messages WHERE id = ?').run(id);
+    } catch (e) {}
     res.json({ success: true });
   });
 

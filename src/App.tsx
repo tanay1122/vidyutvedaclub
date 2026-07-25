@@ -21,12 +21,31 @@ export default function App() {
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
 
+  // Section Visibility State
+  const [sections, setSections] = useState<Record<string, boolean>>({
+    hero: true,
+    about: true,
+    officeBearers: true,
+    members: true,
+    events: true,
+    projects: true,
+    gallery: true,
+    progress: true,
+    quiz: true,
+    contact: true
+  });
+
+  const handleToggleSection = (sectionKey: string) => {
+    setSections((prev) => ({
+      ...prev,
+      [sectionKey]: prev[sectionKey] === false ? true : false
+    }));
+  };
+
   const handleAdminToggle = () => {
     if (isAdminView) {
-      // Exit Admin View
       setIsAdminView(false);
     } else {
-      // Prompt auth if not authenticated as admin yet
       if (isAdminAuthenticated) {
         setIsAdminView(true);
       } else {
@@ -55,20 +74,24 @@ export default function App() {
       
       {isAdminView && isAdminAuthenticated ? (
         <main>
-          <AdminDashboard onLogout={handleAdminLogout} />
+          <AdminDashboard 
+            onLogout={handleAdminLogout} 
+            sections={sections}
+            onToggleSection={handleToggleSection}
+          />
         </main>
       ) : (
         <main>
-          <Hero onJoinClub={() => setIsAuthOpen(true)} />
-          <About />
-          <OfficeBearers />
-          <Members />
-          <EventsGallery />
-          <ProjectHub />
-          <Gallery />
-          <ProgressDashboard />
-          <QuizSection onOpenAuth={() => setIsAuthOpen(true)} />
-          <Contact />
+          {sections.hero !== false && <Hero onJoinClub={() => setIsAuthOpen(true)} />}
+          {sections.about !== false && <About />}
+          {sections.officeBearers !== false && <OfficeBearers />}
+          {sections.members !== false && <Members />}
+          {sections.events !== false && <EventsGallery />}
+          {sections.projects !== false && <ProjectHub />}
+          {sections.gallery !== false && <Gallery />}
+          {sections.progress !== false && <ProgressDashboard />}
+          {sections.quiz !== false && <QuizSection onOpenAuth={() => setIsAuthOpen(true)} />}
+          {sections.contact !== false && <Contact />}
         </main>
       )}
 
