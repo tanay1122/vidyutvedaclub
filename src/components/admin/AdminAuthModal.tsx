@@ -27,7 +27,7 @@ export default function AdminAuthModal({ isOpen, onClose, onSuccess }: Props) {
 
     // Enforce strictly authorized admin email restriction
     if (targetEmail !== 'vidyutveda@gmail.com') {
-      setError('Unauthorized access! Only vidyutveda@gmail.com is granted Admin Portal privileges.');
+      setError('Access denied. Invalid administrator credentials or unauthorized account.');
       setLoading(false);
       return;
     }
