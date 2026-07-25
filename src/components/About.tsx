@@ -12,10 +12,10 @@ export default function About() {
             About Vidyut Veda
           </span>
           <h2 className="mt-4 text-4xl font-extrabold text-white tracking-tight sm:text-5xl">
-            Pioneering Technical Excellence at <span className="bg-gradient-to-r from-vidyut-purple to-vidyut-pink bg-clip-text text-transparent">MIT ADT University</span>
+            Empowering Future Engineers Through Innovation and Technology <span className="bg-gradient-to-r from-vidyut-purple to-vidyut-pink bg-clip-text text-transparent">MIT ADT University</span>
           </h2>
           <p className="mt-4 text-lg text-gray-400">
-            Vidyut Veda is the premier robotics, EV, and technical innovation club dedicated to empowering engineering minds with hands-on research, real-world hardware building, and interdisciplinary collaboration.
+            Vidyut Veda is the official technical innovation club of MIT ADT University, bringing together passionate students in Robotics, Electric Vehicles (EV), Artificial Intelligence, IoT, Embedded Systems, and Software Development. We provide a platform where ideas evolve into real-world engineering projects through innovation, teamwork, and hands-on learning.
           </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function About() {
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Our Vision</h3>
             <p className="text-gray-400 leading-relaxed">
-              To create an ecosystem where student innovation transforms into high-impact technological solutions, fostering future leaders in Autonomous Systems, Electric Mobility, and Artificial Intelligence.
+              To cultivate a community of innovative engineers and technology leaders who develop impactful solutions for real-world challenges through research, creativity, and interdisciplinary collaboration.
             </p>
           </div>
 
@@ -37,43 +37,112 @@ export default function About() {
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Our Mission</h3>
             <p className="text-gray-400 leading-relaxed">
-              Bridging the gap between classroom theory and industry-grade engineering by hosting hackathons, hardware workshops, funding student R&D projects, and participating in national engineering expos.
-            </p>
+              Organize technical workshops and hands-on training sessions.
+              Build industry-ready projects in Robotics, AI, EV, IoT, and Embedded Systems.
+              Encourage innovation through hackathons and competitions.
+              Support student-led research, startups, and patent development.
+              Connect students with industry experts, mentors, and emerging technologies.
           </div>
         </div>
 
         {/* Technical Domains Grid */}
-        <div className="mb-20">
-          <h3 className="text-2xl font-bold text-white text-center mb-10">Core Technical Domains</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
-              <Cpu className="w-10 h-10 text-vidyut-purple mb-4" />
-              <h4 className="text-xl font-semibold text-white mb-2">Robotics & ROS2</h4>
-              <p className="text-gray-400 text-sm">Autonomous navigation, SLAM, drone kinematics, and ROS2 middleware development.</p>
-            </div>
+<div className="mb-20">
+  <h3 className="text-2xl font-bold text-white text-center mb-10">
+    Our Focus Areas
+  </h3>
 
-            <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
-              <Zap className="w-10 h-10 text-yellow-400 mb-4" />
-              <h4 className="text-xl font-semibold text-white mb-2">EV & Telemetry</h4>
-              <p className="text-gray-400 text-sm">Battery management systems, CAN bus protocol, active thermal control, and motor controllers.</p>
-            </div>
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
-              <Radio className="w-10 h-10 text-vidyut-pink mb-4" />
-              <h4 className="text-xl font-semibold text-white mb-2">Embedded IoT</h4>
-              <p className="text-gray-400 text-sm">STM32, ESP32, custom PCB design, sensor fusion, and real-time operating systems (FreeRTOS).</p>
-            </div>
+    {/* Robotics */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Cpu className="w-10 h-10 text-vidyut-purple mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Robotics & Automation
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Design and develop autonomous robots, drones, industrial automation, and intelligent robotic systems.
+      </p>
+    </div>
 
-            <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
-              <Shield className="w-10 h-10 text-blue-400 mb-4" />
-              <h4 className="text-xl font-semibold text-white mb-2">Edge AI & Perception</h4>
-              <p className="text-gray-400 text-sm">Jetson Nano acceleration, YOLO object tracking, OpenCV pipelines, and computer vision.</p>
-            </div>
+    {/* EV */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Zap className="w-10 h-10 text-yellow-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Electric Vehicles
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Explore electric mobility, battery management systems, motor control, charging technology, and sustainable transportation.
+      </p>
+    </div>
 
-          </div>
-        </div>
+    {/* AI */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Shield className="w-10 h-10 text-blue-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Artificial Intelligence
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Build intelligent solutions using machine learning, computer vision, deep learning, and data-driven technologies.
+      </p>
+    </div>
 
+    {/* Embedded */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Radio className="w-10 h-10 text-vidyut-pink mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        IoT & Embedded Systems
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Develop smart connected devices, embedded applications, sensor networks, and real-time systems.
+      </p>
+    </div>
+
+    {/* Software */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Code className="w-10 h-10 text-green-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Software Development
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Build modern web, mobile, desktop, and cloud applications with scalable software engineering practices.
+      </p>
+    </div>
+
+    {/* Electronics */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <CircuitBoard className="w-10 h-10 text-cyan-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Electronics & PCB Design
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Design electronic circuits, custom PCBs, embedded hardware, and innovative electronic prototypes.
+      </p>
+    </div>
+
+    {/* Research */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Lightbulb className="w-10 h-10 text-orange-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Research & Innovation
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Encourage innovative thinking through research projects, patents, hackathons, and product development.
+      </p>
+    </div>
+
+    {/* Leadership */}
+    <div className="p-6 rounded-xl bg-gray-900/40 border border-gray-800/80 hover:bg-gray-800/50 transition">
+      <Users className="w-10 h-10 text-indigo-400 mb-4" />
+      <h4 className="text-xl font-semibold text-white mb-2">
+        Leadership & Collaboration
+      </h4>
+      <p className="text-gray-400 text-sm">
+        Foster teamwork, technical leadership, mentorship, and interdisciplinary collaboration through club activities.
+      </p>
+    </div>
+
+  </div>
+</div>
         {/* Key Achievements Metrics */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-gray-900 to-base-dark border border-gray-800 text-center">
           <div>
