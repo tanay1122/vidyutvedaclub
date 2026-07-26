@@ -75,8 +75,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-white">Email Us</h4>
-                  <p className="text-sm text-gray-400 mt-0.5">contact@vidyutveda.in</p>
-                  <p className="text-sm text-gray-400">president@vidyutveda.in</p>
+                  <p className="text-sm text-gray-400 mt-0.5">vidyutveda@gmail.com</p>
                 </div>
               </div>
 
@@ -86,7 +85,8 @@ export default function Contact() {
                 </div>
                 <div>
                   <h4 className="text-base font-semibold text-white">Student Helpline</h4>
-                  <p className="text-sm text-gray-400 mt-0.5">+91 98765 43210 / +91 91234 56789</p>
+                  <p className="text-sm text-gray-400 mt-0.5">9730724697 / 9834902283</p>
+                  <p className="text-sm text-gray-400 mt-0.5">8454861754 / 8830846771</p>
                 </div>
               </div>
             </div>

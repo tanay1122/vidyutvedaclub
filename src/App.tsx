@@ -12,6 +12,7 @@ import QuizSection from './components/QuizSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AuthModal from './components/AuthModal';
+import AchievementsGallery from './components/AchievementsGallery';
 import AdminDashboard from './components/admin/AdminDashboard';
 import AdminAuthModal from './components/admin/AdminAuthModal';
 
@@ -32,6 +33,7 @@ export default function App() {
     gallery: true,
     progress: true,
     quiz: true,
+    achievements: true,
     contact: true
   });
 
@@ -87,6 +89,7 @@ export default function App() {
           {sections.officeBearers !== false && <OfficeBearers />}
           {sections.members !== false && <Members />}
           {sections.events !== false && <EventsGallery />}
+          {sections.achievements !== false && <AchievementsGallery />}
           {sections.projects !== false && <ProjectHub />}
           {sections.gallery !== false && <Gallery />}
           {sections.progress !== false && <ProgressDashboard />}

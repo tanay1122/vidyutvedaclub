@@ -192,21 +192,17 @@ export default function About() {
         </div>
 
         {/* Impact Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-2xl bg-gradient-to-r from-gray-900 via-gray-900/80 to-base-dark border border-gray-800 text-center">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 p-8 rounded-2xl bg-gradient-to-r from-gray-900 via-gray-900/80 to-base-dark border border-gray-800 text-center">
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-vidyut-purple mb-1">500+</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-vidyut-purple mb-1">50+</div>
             <div className="text-gray-400 text-xs sm:text-sm font-medium">Active Club Members</div>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-vidyut-pink mb-1">12+</div>
-            <div className="text-gray-400 text-xs sm:text-sm font-medium">Focus Areas</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-blue-400 mb-1">5</div>
+            <div className="text-gray-400 text-xs sm:text-sm font-medium">National Awards</div>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-blue-400 mb-1">25+</div>
-            <div className="text-gray-400 text-xs sm:text-sm font-medium">National Awards & Projects</div>
-          </div>
-          <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 mb-1">40+</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 mb-1">5+</div>
             <div className="text-gray-400 text-xs sm:text-sm font-medium">Workshops & Events</div>
           </div>
         </div>

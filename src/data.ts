@@ -245,15 +245,21 @@ export const mockRegistrations: EventRegistration[] = [
 export const mockAchievements: Achievement[] = [
   {
     id: 'a1',
-    title: '1st Place Smart India Hackathon 2025',
-    description: 'Developed an autonomous AI rover for precision agriculture and weed management.',
-    imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80'
+    title: 'Winners Smart India Hackathon 2025',
+    description: 'Winners of Smart India Hackathon 2025, along with a ₹50,000 prize award.',
+    imageUrl: '/sih-2025-winner.jpg'
   },
   {
     id: 'a2',
-    title: 'Best EV Hardware Prototype Award',
-    description: 'Recognized for designing a modular 48V Battery Management System with active cell balancing.',
-    imageUrl: 'https://images.unsplash.com/photo-1558441719-aa34ff501f2a?auto=format&fit=crop&w=800&q=80'
+    title: '1st Prize - IEIL Expo 2025',
+    description: 'Securing 1st Prize at the IEIL (Innovation, Entrepreneurship & Idea Lab) Exhibition Expo 2025 held at MIT ADT University, Pune.',
+    imageUrl: '/ieil-expo-2025.jpg'
+  },
+  {
+    id: 'a3',
+    title: '2nd Runner-Up SIH 2025',
+    description: 'Securing the 2nd Runner-Up position at the University Level of Smart India Hackathon 2025.',
+    imageUrl: '/sih-2025-achievement.jpg'
   }
 ];
 
