@@ -11,7 +11,7 @@ import {
 } from 'firebase/firestore';
 import { db, auth } from '../lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
-import { Brain, Plus, Loader2, CheckCircle2, Play, Users, ArrowLeft } from 'lucide-react';
+import { Brain, Plus, Loader2, CheckCircle2, Play, Users, ArrowLeft, XCircle } from 'lucide-react';
 
 interface Question {
   question: string;
@@ -75,17 +75,21 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
 
   useEffect(() => {
     const q = query(collection(db, 'quizzes'));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const qz: Quiz[] = [];
-      snapshot.forEach((doc) => {
-        qz.push({ id: doc.id, ...doc.data() } as Quiz);
-      });
-      setQuizzes(qz);
-      setLoading(false);
-    }, (error) => {
-      console.error("Error fetching quizzes:", error);
-      setLoading(false);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const qz: Quiz[] = [];
+        snapshot.forEach((doc) => {
+          qz.push({ id: doc.id, ...doc.data() } as Quiz);
+        });
+        setQuizzes(qz);
+        setLoading(false);
+      },
+      (error) => {
+        console.error("Error fetching quizzes:", error);
+        setLoading(false);
+      }
+    );
     return () => unsubscribe();
   }, []);
 
@@ -134,7 +138,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
     
     setIsJoining(true);
     try {
-      const q = query(collection(db, 'quizzes'), where('joinCode', '==', joinCodeInput.toUpperCase()));
+      const q = query(collection(db, 'quizzes'), where('joinCode', '==', joinCodeInput.toUpperCase().trim()));
       const snapshot = await getDocs(q);
       
       if (snapshot.empty) {
@@ -194,7 +198,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
         quizId: selectedQuiz.id,
         userId: user.uid,
         userEmail: user.email || 'Anonymous',
-        userName: participantName || 'Anonymous',
+        userName: participantName.trim() || 'Anonymous',
         score: calculatedScore,
         total: selectedQuiz.questions.length,
         answers: Object.values(answers),
@@ -244,7 +248,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
             <div className="lg:col-span-1">
               <div className="bg-base-dark border border-base-border p-6 rounded-sm">
                 <h4 className="text-xl font-bold text-white mb-4">Generate New Quiz</h4>
-                <p className="text-gray-400 text-sm mb-6">Use AI to instantly generate a 5-question quiz on any topic.</p>
+                <p className="text-gray-400 text-sm mb-6">Use AI to instantly generate a quiz on any topic.</p>
                 <form onSubmit={handleGenerateQuiz} className="space-y-4 mb-8">
                   <input
                     type="text"
@@ -257,7 +261,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                   <button
                     type="submit"
                     disabled={isGenerating}
-                    className="w-full bg-vidyut-blue text-white py-3 font-semibold rounded-sm hover:bg-blue-600 transition-colors flex justify-center items-center space-x-2"
+                    className="w-full bg-vidyut-blue text-white py-3 font-semibold rounded-sm hover:bg-blue-600 transition-colors flex justify-center items-center space-x-2 disabled:opacity-50"
                   >
                     {isGenerating ? <Loader2 className="animate-spin" size={18} /> : <Plus size={18} />}
                     <span>{isGenerating ? 'Generating...' : 'Generate Quiz'}</span>
@@ -277,7 +281,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                   <button
                     type="submit"
                     disabled={isJoining}
-                    className="w-full bg-vidyut-pink text-white py-3 font-semibold rounded-sm hover:bg-pink-600 transition-colors flex justify-center items-center space-x-2"
+                    className="w-full bg-vidyut-pink text-white py-3 font-semibold rounded-sm hover:bg-pink-600 transition-colors flex justify-center items-center space-x-2 disabled:opacity-50"
                   >
                     {isJoining ? <Loader2 className="animate-spin" size={18} /> : <Play size={18} />}
                     <span>Join with Code</span>
@@ -363,7 +367,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                   <button
                     onClick={() => setHasStartedQuiz(true)}
                     disabled={!participantName.trim()}
-                    className="px-8 py-3 bg-vidyut-blue text-white font-semibold rounded-sm disabled:opacity-50"
+                    className="px-8 py-3 bg-vidyut-blue text-white font-semibold rounded-sm disabled:opacity-50 hover:bg-blue-600 transition-colors"
                   >
                     Start Quiz Now
                   </button>
@@ -407,7 +411,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                       <button
                         onClick={nextQuestion}
                         disabled={!answers[currentQuestionIndex]}
-                        className="px-6 py-3 bg-white text-black font-semibold rounded-sm disabled:opacity-50"
+                        className="px-6 py-3 bg-white text-black font-semibold rounded-sm disabled:opacity-50 hover:bg-gray-200 transition-colors"
                       >
                         Next Question
                       </button>
@@ -415,7 +419,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                       <button
                         onClick={submitQuiz}
                         disabled={!answers[currentQuestionIndex]}
-                        className="px-6 py-3 bg-vidyut-blue text-white font-semibold rounded-sm disabled:opacity-50"
+                        className="px-6 py-3 bg-vidyut-blue text-white font-semibold rounded-sm disabled:opacity-50 hover:bg-blue-600 transition-colors"
                       >
                         Submit Quiz
                       </button>
@@ -424,18 +428,51 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                 </div>
               )
             ) : (
-              <div className="text-center py-12">
-                <CheckCircle2 className="mx-auto text-green-500 mb-6" size={64} />
-                <h4 className="text-3xl font-bold text-white mb-2">Quiz Completed!</h4>
-                <p className="text-xl text-gray-400 mb-8">
-                  You scored <span className="text-white font-bold">{score}</span> out of {selectedQuiz.questions.length}
-                </p>
-                <button
-                  onClick={() => setViewState('list')}
-                  className="px-6 py-3 bg-white text-black font-semibold rounded-sm"
-                >
-                  Return to Quizzes
-                </button>
+              <div className="py-8">
+                <div className="text-center mb-8">
+                  <CheckCircle2 className="mx-auto text-green-500 mb-4" size={56} />
+                  <h4 className="text-3xl font-bold text-white mb-2">Quiz Completed!</h4>
+                  <p className="text-xl text-gray-400">
+                    You scored <span className="text-vidyut-blue font-bold">{score}</span> out of {selectedQuiz.questions.length}
+                  </p>
+                </div>
+
+                {/* Answers Review */}
+                <div className="space-y-4 mb-8">
+                  <h5 className="text-lg font-semibold text-white border-b border-base-border pb-2">Review Your Answers:</h5>
+                  {selectedQuiz.questions.map((q, idx) => {
+                    const isCorrect = answers[idx] === q.correctAnswer;
+                    return (
+                      <div key={idx} className="p-4 bg-[#0a0a0a] border border-base-border rounded-sm">
+                        <p className="font-semibold text-white mb-2">{idx + 1}. {q.question}</p>
+                        <div className="flex items-center space-x-2 text-sm mb-1">
+                          {isCorrect ? (
+                            <CheckCircle2 size={16} className="text-green-400" />
+                          ) : (
+                            <XCircle size={16} className="text-red-400" />
+                          )}
+                          <span className={isCorrect ? 'text-green-400' : 'text-red-400'}>
+                            Your answer: {answers[idx] || 'Not answered'}
+                          </span>
+                        </div>
+                        {!isCorrect && (
+                          <p className="text-xs text-gray-400 ml-6">
+                            Correct answer: <span className="text-white font-medium">{q.correctAnswer}</span>
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="text-center">
+                  <button
+                    onClick={() => setViewState('list')}
+                    className="px-6 py-3 bg-white text-black font-semibold rounded-sm hover:bg-gray-200 transition-colors"
+                  >
+                    Return to Quizzes
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -472,7 +509,7 @@ export default function QuizSection({ onOpenAuth }: { onOpenAuth: () => void }) 
                           <td className="py-4 text-gray-400">{r.userEmail}</td>
                           <td className="py-4 text-white font-semibold text-vidyut-blue">{r.score} / {r.total}</td>
                           <td className="py-4 text-gray-400 text-sm">
-                            {r.createdAt ? new Date(r.createdAt.toDate()).toLocaleDateString() : 'Just now'}
+                            {r.createdAt?.toDate ? r.createdAt.toDate().toLocaleDateString() : 'Just now'}
                           </td>
                         </tr>
                       ))}
