@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { onAuthStateChanged, User } from 'firebase/auth';
+import { auth } from './lib/firebase';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -17,10 +20,28 @@ import AdminDashboard from './components/admin/AdminDashboard';
 import AdminAuthModal from './components/admin/AdminAuthModal';
 
 export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isAdminView, setIsAdminView] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
+
+  // Listen for Firebase authentication changes
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+
+      if (firebaseUser) {
+        console.log("Logged in:", firebaseUser.displayName);
+        console.log("Email:", firebaseUser.email);
+      } else {
+        console.log("User logged out");
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   // Section Visibility State
   const [sections, setSections] = useState<Record<string, boolean>>({
@@ -68,43 +89,45 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-base-dark text-gray-200 selection:bg-vidyut-pink selection:text-white pt-20">
-      <Navbar 
-        onOpenAuth={() => setIsAuthOpen(true)} 
+      <Navbar
+        onOpenAuth={() => setIsAuthOpen(true)}
         isAdminView={isAdminView}
         onToggleAdminView={handleAdminToggle}
+        user={user}
       />
-      
+
       {isAdminView && isAdminAuthenticated ? (
         <main>
-          <AdminDashboard 
-            onLogout={handleAdminLogout} 
+          <AdminDashboard
+            onLogout={handleAdminLogout}
             sections={sections}
             onToggleSection={handleToggleSection}
           />
         </main>
       ) : (
         <main>
-          {sections.hero !== false && <Hero onJoinClub={() => setIsAuthOpen(true)} />}
-          {sections.about !== false && <About />}
-          {sections.officeBearers !== false && <OfficeBearers />}
-          {sections.members !== false && <Members />}
-          {sections.events !== false && <EventsGallery />}
-          {sections.achievements !== false && <AchievementsGallery />}
-          {sections.projects !== false && <ProjectHub />}
-          {sections.gallery !== false && <Gallery />}
-          {sections.progress !== false && <ProgressDashboard />}
-          {sections.quiz !== false && <QuizSection onOpenAuth={() => setIsAuthOpen(true)} />}
-          {sections.contact !== false && <Contact />}
+          {sections.hero && <Hero onJoinClub={() => setIsAuthOpen(true)} />}
+          {sections.about && <About />}
+          {sections.officeBearers && <OfficeBearers />}
+          {sections.members && <Members />}
+          {sections.events && <EventsGallery />}
+          {sections.achievements && <AchievementsGallery />}
+          {sections.projects && <ProjectHub />}
+          {sections.gallery && <Gallery />}
+          {sections.progress && <ProgressDashboard />}
+          {sections.quiz && <QuizSection onOpenAuth={() => setIsAuthOpen(true)} />}
+          {sections.contact && <Contact />}
         </main>
       )}
 
       <Footer />
-      
-      {/* Member Auth Modal */}
-      <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
 
-      {/* Restricted Admin Auth Modal */}
-      <AdminAuthModal 
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+      />
+
+      <AdminAuthModal
         isOpen={isAdminAuthModalOpen}
         onClose={() => setIsAdminAuthModalOpen(false)}
         onSuccess={handleAdminAuthSuccess}
