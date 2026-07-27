@@ -22,26 +22,11 @@ import AdminAuthModal from './components/admin/AdminAuthModal';
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
 
+  // Modal & View States
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isAdminView, setIsAdminView] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
-
-  // Listen for Firebase authentication changes
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-      setUser(firebaseUser);
-
-      if (firebaseUser) {
-        console.log("Logged in:", firebaseUser.displayName);
-        console.log("Email:", firebaseUser.email);
-      } else {
-        console.log("User logged out");
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
 
   // Section Visibility State
   const [sections, setSections] = useState<Record<string, boolean>>({
@@ -55,16 +40,33 @@ export default function App() {
     progress: true,
     quiz: true,
     achievements: true,
-    contact: true
+    contact: true,
   });
 
+  // Listen for Firebase authentication changes
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      setUser(firebaseUser);
+
+      if (firebaseUser) {
+        console.log("Logged in:", firebaseUser.displayName || firebaseUser.email);
+      } else {
+        console.log("User logged out");
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Section Toggle Handler
   const handleToggleSection = (sectionKey: string) => {
     setSections((prev) => ({
       ...prev,
-      [sectionKey]: prev[sectionKey] === false ? true : false
+      [sectionKey]: !prev[sectionKey],
     }));
   };
 
+  // Admin Toggle Handler
   const handleAdminToggle = () => {
     if (isAdminView) {
       setIsAdminView(false);
@@ -122,6 +124,7 @@ export default function App() {
 
       <Footer />
 
+      {/* Modals */}
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
