@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0937430887",
-  "appId": "1:1007246890263:web:d77007f6848be4976cd352",
-  "apiKey": "AIzaSyD8PK2_Re0tMVvUyzVjfMuP0d_4Ww2DFuA",
-  "authDomain": "gen-lang-client-0937430887.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-vidyutveda-c7427103-fd40-4079-b5b4-497030e30ce8",
-  "storageBucket": "gen-lang-client-0937430887.firebasestorage.app",
-  "messagingSenderId": "1007246890263",
-  "measurementId": "",
-  "oAuthClientId": "1007246890263-4bmn5pi6s9utbidda3sdtgggi9r14gr0.apps.googleusercontent.com",
+  "projectId": "vidyut-veda",
+  "appId": "1:884651245339:web:f503502e22cca82bbc1dbe",
+  "apiKey": "AIzaSyAy1mdJp2vR89NTUZU0kHMm219mdrc0BN8",
+  "authDomain": "vidyut-veda.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "vidyut-veda.firebasestorage.app",
+  "messagingSenderId": "884651245339",
+  "measurementId": "G-D2KQ6H9G9J",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
