@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Brain, ExternalLink, Play } from 'lucide-react';
 
 export default function QuizSection() {
-  const QUIZ_URL = "https://starlit-crostata-0f7d76.netlify.app/";
+  const QUIZ_URL = "https://wayground.com/join?source=marketing_page_nav_btn&feat=school-plan-quote&pageSource=marketing";
 
   return (
     <section id="quizzes" className="py-24 bg-[#050505] border-t border-base-border">
