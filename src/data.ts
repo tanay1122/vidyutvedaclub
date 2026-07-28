@@ -246,20 +246,23 @@ export const mockAchievements: Achievement[] = [
   {
     id: 'a1',
     title: 'Winners Smart India Hackathon 2025',
-    description: 'Winners of Smart India Hackathon 2025, along with a ₹50,000 prize award.',
-    imageUrl: '/sih-2025-winner.jpg'
+    description:
+      'Winners of Smart India Hackathon 2025, along with a ₹50,000 prize award.',
+    imageUrl: '/images/achievements/SIH Winner.jpg'
   },
   {
     id: 'a2',
     title: '1st Prize - IEIL Expo 2025',
-    description: 'Securing 1st Prize at the IEIL (Innovation, Entrepreneurship & Idea Lab) Exhibition Expo 2025 held at MIT ADT University, Pune.',
-    imageUrl: '/ieil-expo-2025.jpg'
+    description:
+      'Securing 1st Prize at the IEIL (Innovation, Entrepreneurship & Idea Lab) Exhibition Expo 2025 held at MIT ADT University, Pune.',
+    imageUrl: '/images/achievements/leil Winner.jpg'
   },
   {
     id: 'a3',
     title: '2nd Runner-Up SIH 2025',
-    description: 'Securing the 2nd Runner-Up position at the University Level of Smart India Hackathon 2025.',
-    imageUrl: '/sih-2025-achievement.jpg'
+    description:
+      'Securing the 2nd Runner-Up position at the University Level of Smart India Hackathon 2025.',
+    imageUrl: '/images/achievements/sih 2nd runnerup.jpg'
   }
 ];
 
